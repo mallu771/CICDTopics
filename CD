@@ -1,0 +1,57 @@
+What is CD?
+(Continuous Delivery / Continuous Deployment)
+
+CD has two commonly used meanings:
+1. Continuous Delivery.
+2. Continuous Deployment.
+Both are related to releasing software.
+6.1 Continuous Delivery
+Continuous Delivery means your application is automatically built, tested, and prepared for deployment.
+
+However, production deployment typically requires manual approval or a manual trigger.
+
+Example:
+
+You push code to GitHub.
+
+The pipeline:
+1. Installs dependencies.
+2. Runs tests.
+3. Builds the React application.
+4. Builds the Node.js Docker image.
+5. Stores the deployment artifact.
+6. Waits for approval.
+7. Deploys after approval.
+(Manual production approval)
+6.2 Continuous Deployment
+Continuous Deployment goes one step further.
+
+Whenever code passes the required automated checks, it is automatically deployed to production without a separate manual approval.
+
+Example:
+Developer pushes code
+       |
+       v
+Automated tests
+       |
+       v
+Build successful
+       |
+       v
+Deploy automatically
+       |
+       v
+Production application updated
+
+(Automatic production deployment)
+6.3 Difference between CI, Continuous Delivery and Continuous Deployment
+Feature	CI	Continuous Delivery	Continuous Deployment
+Integrates code	Yes	Yes	Yes
+Automated tests	Yes	Yes	Yes
+Build application	Yes	Yes	Yes
+Prepares release	Not necessarily	Yes	Yes
+Manual production approval	N/A	Usually yes	No
+Automatic production deployment	No	Not necessarily	Yes
+Easy interview answer:
+
+CI automatically validates code whenever developers integrate changes. Continuous Delivery ensures the application is always ready to release, while Continuous Deployment automatically releases every change that passes the pipeline to production.

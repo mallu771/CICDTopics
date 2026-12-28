@@ -1,0 +1,69 @@
+What is CI?
+(Continuous Integration)
+
+CI stands for Continuous Integration.
+
+Continuous Integration is a software development practice where developers frequently integrate their code changes into a shared repository, and automated processes validate those changes.
+
+In simple words:
+
+Whenever a developer pushes code or creates a Pull Request, the system automatically checks whether the code is working correctly.
+Real-time example
+You are working on a React Task Tracker.
+
+You add a new feature:
+function TaskButton() {
+  return <button>Create Task</button>;
+}
+
+export default TaskButton;
+
+You push the changes:
+git add .
+git commit -m "Add task button"
+git push origin feature/task-button
+
+Now CI automatically performs:
+1. Checkout the source code.
+2. Install dependencies.
+3. Run linting.
+4. Run unit tests.
+5. Build the React application.
+6. Report success or failure.
+CI pipeline
+1. Developer pushes code
+   Git push / Pull Request
+2. Checkout code
+   Get source code from GitHub
+3. Install dependencies
+   npm ci
+4. Run code quality checks
+   ESLint and formatting checks
+5. Run tests
+   Jest / Vitest / API tests
+6. Build application
+   npm run build
+7. CI result
+   Success or failure reported on GitHub
+Why is CI important?
+Imagine you have 10 developers working on one application.
+
+One developer changes a shared API function. Another developer's frontend depends on that function.
+
+Without CI, incompatible changes might enter the main branch unnoticed.
+
+With CI:
+- Tests identify problems early.
+- Developers receive quick feedback.
+- Bugs are detected before production.
+- Integration becomes more reliable.
+- Code quality improves.
+CI tools
+Some popular CI tools:
+Tool	Purpose
+GitHub Actions	CI/CD automation
+Jenkins	Automation server
+GitLab CI/CD	GitLab pipeline automation
+CircleCI	Continuous integration and delivery
+Azure Pipelines	Microsoft DevOps automation
+Travis CI	CI automation

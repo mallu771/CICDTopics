@@ -1,0 +1,192 @@
+# What is GitHub Actions?
+# (Important practical topic)
+
+# GitHub Actions is a CI/CD automation platform provided by GitHub.
+
+# It allows you to automate tasks whenever specific events happen in your GitHub repository.
+
+# For example:
+# - When code is pushed, run tests.
+# - When a Pull Request is created, check code quality.
+# - When code is merged into main, build the application.
+# - When a release is published, deploy the application.
+# - On a schedule, run automated maintenance jobs.
+# GitHub Actions documentation:
+
+# Official GitHub Actions documentation
+# 7.1 How GitHub Actions works
+# GitHub Actions uses workflow files written in YAML.
+
+# These files are stored in:
+# .github/
+#    workflows/
+#       ci.yml
+#       deploy.yml
+
+# GitHub automatically detects workflow files in this directory.
+# Important terminology
+# Term	Explanation
+# Workflow	Complete automation process
+# Event	Something that triggers a workflow
+# Job	Collection of steps executed together
+# Step	Individual task inside a job
+# Action	Reusable automation component
+# Runner	Machine that executes the workflow
+# Artifact	File produced by a workflow
+# Secret	Secure value used by a workflow
+# Environment	Deployment target with its own settings and protection rules
+# Understand the relationship
+# Workflow
+
+# ci.yml
+
+# Event
+
+# push / pull_request
+
+# Jobs
+
+# Job 1
+
+# Frontend CI
+
+# Job 2
+
+# Backend CI
+
+# Steps
+# - Checkout code
+# - Setup Node.js
+# - Install dependencies
+# - Run tests
+# - Build
+# Runner
+
+# Executes all the jobs
+# 7.2 What are GitHub Actions events?
+# An event determines when a workflow starts.
+
+# Common events:
+# Event	When it runs
+# push	When code is pushed
+# pull_request	When a PR activity happens
+# workflow_dispatch	When manually triggered
+# schedule	At scheduled times
+# release	When a release event occurs
+# issues	When issue activity occurs
+# workflow_call	When another workflow calls it
+# Example:
+# name: My First Workflow
+
+# on:
+#   push:
+#     branches:
+#       - main
+
+# jobs:
+#   test:
+#     runs-on: ubuntu-latest
+
+#     steps:
+#       - name: Print message
+#         run: echo "Hello GitHub Actions"
+
+# Explanation:
+# - name: Workflow name.
+# - on: Trigger event.
+# - push: Execute when code is pushed.
+# - branches: Only run for the main branch.
+# - jobs: Defines jobs.
+# - test: Job identifier.
+# - runs-on: Runner operating system.
+# - steps: Individual tasks.
+# - run: Shell command to execute.
+# 7.3 What is a Runner?
+# A runner is the machine that executes your GitHub Actions jobs.
+
+# For example:
+# runs-on: ubuntu-latest
+
+# This means your job runs on a GitHub-hosted Ubuntu Linux runner.
+
+# Common options:
+# runs-on: ubuntu-latest
+
+# runs-on: windows-latest
+
+# runs-on: macos-latest
+
+# There are two main runner types:
+
+# 1. GitHub-hosted runners
+
+# GitHub provides and manages the execution machine.
+
+# 2. Self-hosted runners
+
+# You configure and manage your own machine to execute workflows.
+
+# Example: Your organization has a private server. You configure it as a self-hosted runner so CI can access internal resources.
+# 7.4 What are Jobs and Steps?
+# A job is a group of steps.
+
+# Example:
+# jobs:
+#   frontend:
+#     runs-on: ubuntu-latest
+
+#     steps:
+#       - name: Checkout code
+#         run: echo "Getting source code"
+
+#       - name: Install dependencies
+#         run: echo "Installing npm packages"
+
+#       - name: Run tests
+#         run: echo "Running tests"
+
+# Here:
+# - frontend is the job.
+# - There are three steps.
+# - Steps within the same job execute sequentially by default.
+# Multiple jobs can execute in parallel unless you define dependencies.
+
+# Example:
+# jobs:
+#   frontend:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - run: echo "Frontend testing"
+
+#   backend:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - run: echo "Backend testing"
+
+#   deploy:
+#     needs: [frontend, backend]
+#     runs-on: ubuntu-latest
+#     steps:
+#       - run: echo "Deploying application"
+
+# Here, frontend and backend run independently. Deployment runs only after both succeed.
+# 7.5 What are Actions?
+# Actions are reusable units of automation.
+
+# For example:
+# - name: Checkout code
+#   uses: actions/checkout@v4
+
+# This action checks out your repository code into the runner.
+
+# Another example:
+# - name: Setup Node.js
+#   uses: actions/setup-node@v4
+#   with:
+#     node-version: 22
+
+# This action configures Node.js on the runner.
+
+# Difference:
+# - run: Executes a shell command.
+# - uses: Executes a reusable action.

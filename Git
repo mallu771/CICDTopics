@@ -1,0 +1,294 @@
+First understand the complete picture
+Imagine you are developing your Centralized Task Tracker application.
+
+You have three developers:
+- Developer 1: Working on React frontend.
+- Developer 2: Working on Node.js APIs.
+- Developer 3: Working on PostgreSQL integration.
+All developers need to work on the same project without overwriting each other's code.
+
+This is where Git and GitHub come in.
+
+After developers push their code, the application should automatically run tests and build. If everything is successful, it should be deployed.
+
+This is where CI/CD and GitHub Actions come in.
+
+How everything works together
+
+Developer writes code
+
+React / Node.js / PostgreSQL
+
+Git
+
+Tracks code changes and commits
+
+GitHub
+
+Stores and manages the remote repository
+
+GitHub Actions
+
+Automatically executes workflows
+
+CI
+
+Test and build
+
+CD
+
+Release and deploy
+
+Production Application
+
+Users access your live application
+
+Let's understand each concept individually.
+2. What is Git?
+Git is a distributed version control system (VCS).
+
+It tracks changes in your source code over time.
+
+In simple words, Git helps you:
+1. Track who changed the code.
+2. Understand what changes were made.
+3. Restore previous versions.
+4. Work with multiple developers.
+5. Create separate branches for features.
+6. Merge different developers' code.
+Real-time example
+Suppose you have a React Task Tracker.
+
+Initially:
+function App() {
+  return <h1>Task Tracker</h1>;
+}
+
+You save this version using Git.
+
+Later, you add a task creation button:
+function App() {
+  return (
+    <div>
+      <h1>Task Tracker</h1>
+      <button>Create Task</button>
+    </div>
+  );
+}
+
+Later, you add task filtering.
+
+Git keeps track of these committed versions. You can inspect changes or return to an earlier commit.
+2.1 Git installation
+Download Git:
+
+Download Git
+
+Check installation:
+git --version
+
+Configure your identity:
+git config --global user.name "Mallikarjun"
+git config --global user.email "your-email@example.com"
+
+Check configuration:
+git config --list
+
+2.2 Important Git terminology
+Term	Meaning
+Repository	Project tracked by Git
+Commit	Saved snapshot of changes
+Branch	Independent development line
+Merge	Combines branches
+Clone	Downloads a remote repository
+Push	Uploads commits to remote
+Pull	Fetches and integrates remote changes
+Fetch	Downloads remote updates without integrating
+Staging	Selects changes for the next commit
+HEAD	Reference to the currently checked-out commit
+Conflict	Incompatible changes that need resolution
+2.3 Three important Git areas
+Git mainly works with three areas.
+
+1. Working Directory
+
+Where you write and modify code
+
+git add
+
+2. Staging Area
+
+Changes selected for committing
+
+git commit
+
+3. Local Repository
+
+Committed history stored locally
+
+git push
+
+Remote Repository (GitHub)
+
+Shared project repository
+Understand with an example
+You modify App.jsx.
+
+Step 1: Check changes
+git status
+
+Step 2: Add files to staging
+git add App.jsx
+
+Or add all modified and untracked files:
+git add .
+
+Step 3: Commit changes
+git commit -m "Add task creation functionality"
+
+Step 4: Push to GitHub
+git push origin main
+
+Important: git add does not upload anything to GitHub. It only stages changes locally.
+2.4 Important Git commands
+Basic commands
+Command	Purpose
+git init	Initialize repository
+git status	Check file changes
+git add .	Stage changes
+"git commit -m ""message"""	Save a commit
+git log	View commit history
+git log --oneline	Compact commit history
+git diff	View unstaged changes
+git diff --staged	View staged changes
+git show	View a commit
+git rm filename	Remove tracked file
+git mv old new	Rename/move tracked file
+Remote repository commands
+git remote -v
+git remote add origin <repository-url>
+git remote remove origin
+git push origin main
+git pull origin main
+git fetch origin
+git clone <repository-url>
+
+Undo commands
+git restore App.jsx
+
+Discard unstaged changes in App.jsx.
+git restore --staged App.jsx
+
+Remove a file from staging without deleting its working-directory changes.
+git revert <commit-id>
+
+Create a new commit that reverses an earlier commit.
+git reset --soft HEAD~1
+
+Move the current branch back one commit while keeping changes staged.
+git reset --hard HEAD~1
+
+Move back one commit and discard the corresponding changes. Be careful: this can permanently discard work.
+
+Interview tip: Prefer git revert for undoing commits already shared with other developers because it preserves history.
+3. Git Branching – Very Important
+A branch allows developers to work on different features independently without affecting the main application.
+Real-time scenario
+Your Task Tracker has these requirements:
+- Developer 1: Login functionality.
+- Developer 2: Task management.
+- Developer 3: Dashboard functionality.
+Instead of everyone modifying main, create separate branches.
+
+Example branch structure
+
+main – Production-ready code
+
+feature/login
+
+feature/task-management
+
+feature/dashboard
+
+Each feature branch eventually gets merged into main after review.
+Branch commands
+Create a branch:
+git branch feature/login
+
+Switch to a branch:
+git switch feature/login
+
+Create and switch in one command:
+git switch -c feature/task-management
+
+List branches:
+git branch
+
+Delete a branch:
+git branch -d feature/login
+
+Push a new branch to GitHub:
+git push -u origin feature/login
+
+Merge a branch:
+git switch main
+git merge feature/login
+
+What is a Pull Request (PR)?
+A Pull Request is a GitHub feature that allows a developer to propose merging changes from one branch into another.
+
+Example:
+1. Developer creates feature/login.
+2. Developer writes login code.
+3. Developer commits changes.
+4. Developer pushes the branch to GitHub.
+5. Developer creates a Pull Request.
+6. Team members review the code.
+7. Automated CI checks run.
+8. Reviewer approves the changes.
+9. Changes are merged into main.
+What is a Merge Conflict?
+A merge conflict happens when Git cannot automatically combine changes.
+
+Example:
+
+Developer A changes:
+const appName = "Task Tracker";
+
+Developer B changes the same line:
+const appName = "Project Manager";
+
+Both developers modify the same line in different branches.
+
+Git cannot decide which version should be kept.
+
+You might see:
+<<<<<<< HEAD
+const appName = "Task Tracker";
+=======
+const appName = "Project Manager";
+>>>>>>> feature/dashboard
+
+Resolve it manually:
+const appName = "Task Tracker";
+
+Then:
+git add .
+git commit -m "Resolve merge conflict"
+
+The correct choice depends on the application's requirements.
+Merge vs Rebase
+Merge	Rebase
+Combines branch histories	Replays commits onto another base
+Can create a merge commit	Usually creates a linear history
+Preserves branch history	Rewrites commit history
+Good for integration	Good for keeping feature branches updated
+Example:
+git switch feature/login
+git merge main
+
+Alternative:
+git switch feature/login
+git rebase main
+
+Important: Avoid rebasing shared branches whose commits other developers are already using unless your team has agreed on that workflow.

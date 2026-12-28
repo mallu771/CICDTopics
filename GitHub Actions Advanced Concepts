@@ -1,0 +1,154 @@
+# GitHub Actions Advanced Concepts
+# These are useful for real-world development and interviews.
+# 10.1 Conditional execution
+# Sometimes you want to execute a job only when a particular condition is satisfied.
+
+# Example:
+# jobs:
+#   deploy:
+#     runs-on: ubuntu-latest
+
+#     if: github.ref == 'refs/heads/main'
+
+#     steps:
+#       - run: echo "Deploying production"
+
+# This job runs only for the main branch.
+
+# Another example:
+# if: success()
+
+# Runs if previous steps have succeeded.
+# if: failure()
+
+# Runs when a previous step or job fails.
+# if: always()
+
+# Runs regardless of success or failure, subject to the job's other execution conditions.
+# 10.2 Environment variables
+# Environment variables allow you to configure applications without hardcoding values.
+
+# Example:
+# env:
+#   NODE_ENV: production
+
+# jobs:
+#   build:
+#     runs-on: ubuntu-latest
+
+#     steps:
+#       - name: Display environment
+#         run: echo $NODE_ENV
+
+# You can define environment variables at three levels:
+# - Workflow level.
+# - Job level.
+# - Step level.
+# 10.3 Matrix strategy
+# Suppose your application supports multiple Node.js versions.
+
+# Instead of writing three different jobs, use a matrix.
+# jobs:
+#   test:
+#     runs-on: ubuntu-latest
+
+#     strategy:
+#       matrix:
+#         node-version: [20, 22, 24]
+
+#     steps:
+#       - uses: actions/checkout@v4
+
+#       - uses: actions/setup-node@v4
+#         with:
+#           node-version: ${{ matrix.node-version }}
+
+#       - run: npm ci
+
+#       - run: npm test
+
+# GitHub runs the job for each Node.js version.
+
+# This is useful for compatibility testing.
+# 10.4 Workflow dependencies
+# Use needs when one job depends on another.
+# jobs:
+#   test:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - run: echo "Running tests"
+
+#   build:
+#     needs: test
+#     runs-on: ubuntu-latest
+#     steps:
+#       - run: echo "Building application"
+
+#   deploy:
+#     needs: build
+#     runs-on: ubuntu-latest
+#     steps:
+#       - run: echo "Deploying application"
+
+# Execution:
+# Test → Build → Deploy
+
+# If the test job fails, build and deploy will not execute.
+# 10.5 Scheduled workflow
+# You can automatically run workflows at a specific time using cron.
+
+# Example:
+# name: Daily Maintenance
+
+# on:
+#   schedule:
+#     - cron: "30 2 * * *"
+
+# jobs:
+#   maintenance:
+#     runs-on: ubuntu-latest
+
+#     steps:
+#       - name: Maintenance task
+#         run: echo "Running daily maintenance"
+
+# This schedule runs at 02:30 UTC daily.
+
+# GitHub scheduled workflows use UTC and may be delayed during periods of high load.
+# 10.6 Reusable workflows
+# Suppose you have multiple repositories:
+# - Task Tracker.
+# - Weather Dashboard.
+# - Portfolio.
+# All three need the same Node.js CI process.
+
+# Instead of copying the same workflow into every project, you can create a reusable workflow using workflow_call.
+
+# This reduces duplication and makes maintenance easier.
+# 10.7 GitHub Environments
+# You can create separate deployment environments:
+# Environment	Purpose
+# Development	Developer testing
+# Staging	Pre-production testing
+# Production	Live application
+# Each environment can have separate secrets and protection rules.
+
+# For example:
+# Feature branch
+#       |
+#       v
+# Development
+#       |
+#       v
+# main branch
+#       |
+#       v
+# Staging
+#       |
+#       v
+# Approval
+#       |
+#       v
+# Production
+
+# This is a common enterprise deployment pattern.

@@ -1,0 +1,72 @@
+# Real-Time Git Workflow in a Company
+# Let's understand how developers work in a real software company.
+
+# Assume you are a React developer working on a Task Tracker application.
+
+# Your manager assigns you:
+
+# "Implement task filtering by status."
+# Step 1: Get the latest code
+# git switch main
+# git pull origin main
+
+# Step 2: Create your feature branch
+# git switch -c feature/task-filter
+
+# Step 3: Develop the feature
+# You modify:
+# frontend/src/components/TaskFilter.jsx
+# frontend/src/pages/TaskList.jsx
+
+# Step 4: Test locally
+# npm test
+# npm run build
+
+# Step 5: Commit the code
+# git add .
+# git commit -m "Implement task filtering by status"
+
+# Step 6: Push the branch
+# git push -u origin feature/task-filter
+
+# Step 7: Create Pull Request
+# Open GitHub and create a PR:
+# Source: feature/task-filter
+# Target: main
+
+# Step 8: CI executes automatically
+# GitHub Actions performs:
+# - Dependency installation.
+# - ESLint checks.
+# - Unit tests.
+# - Application build.
+# Step 9: Code review
+# A senior developer reviews your code.
+
+# They might comment:
+
+# "Please optimize the filtering logic and avoid unnecessary component re-renders."
+
+# You make the changes and push another commit.
+
+# CI runs again.
+# Step 10: Merge into main
+# After approval and successful CI checks, your PR is merged.
+# Step 11: CD executes
+# The deployment pipeline builds the production application and deploys it according to the team's release policy.
+
+# This is a typical professional development lifecycle.
+# 12. Important Git vs GitHub vs GitHub Actions vs CI/CD
+# This is a very common interview question.
+# Concept	Main responsibility	Example
+# Git	Version control	Commit code
+# GitHub	Code hosting and collaboration	Pull Request
+# GitHub Actions	Workflow automation	Run automated tests
+# CI	Validate integrated changes	Test and build
+# CD	Prepare and release software	Deploy application
+# Remember:
+# - Git is a tool.
+# - GitHub is a platform.
+# - GitHub Actions is an automation service.
+# - CI/CD is a software development and delivery practice.
+# GitHub Actions is not the only tool that implements CI/CD. Jenkins, GitLab CI/CD and Azure Pipelines are alternatives.

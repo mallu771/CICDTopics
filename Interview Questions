@@ -1,0 +1,32 @@
+Important Git and CI/CD Interview Questions
+Here are 20 questions you should prepare.
+
+Interview revision (/ revealed)
+14. Common mistakes developers make
+Mistake	Correct approach
+Pushing directly to main	Use feature branches and PRs
+Pushing .env	Use GitHub Secrets
+Using git reset --hard carelessly	Understand its impact first
+Not pulling latest changes	Sync with the remote branch
+Writing unclear commit messages	Use meaningful commit messages
+Deploying without testing	Require successful CI checks
+Keeping passwords in YAML	Use secrets or secure identity mechanisms
+Ignoring merge conflicts	Resolve and test them properly
+Using unpinned third-party actions	Pin trusted actions to reviewed versions or immutable commit SHAs
+Deploying every PR to production	Use controlled deployment environments
+
+
+Final interview answer: Explain your CI/CD experience
+This is a practical answer you can use in Full Stack Developer interviews, provided you understand and have actually implemented the workflow.
+
+Question: How do you use Git, GitHub and CI/CD in your projects?
+
+"In my React and Node.js projects, I use Git for version control and GitHub to maintain remote repositories and collaborate with developers.
+
+I follow a feature-branch workflow. Whenever I develop a new feature, I create a separate branch, commit my changes, push them to GitHub and create a Pull Request.
+
+For CI/CD, I use GitHub Actions to automate the development pipeline. Whenever code is pushed or a Pull Request is created, the workflow installs dependencies, runs frontend and backend tests, performs code checks and builds the application.
+
+After successful validation and approval, the deployment pipeline builds Docker images and deploys the application to the target environment.
+
+This helps us identify bugs early, maintain code quality, reduce manual work and deliver application updates reliably."

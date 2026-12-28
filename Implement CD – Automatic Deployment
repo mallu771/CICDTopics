@@ -1,0 +1,191 @@
+# Implement CD – Automatic Deployment
+# Now CI is working. Let's understand how to deploy the application after CI succeeds.
+
+# Suppose your application is hosted on a cloud server.
+
+# You want this workflow:
+# Developer pushes code
+#         |
+#         v
+# GitHub Actions starts
+#         |
+#         v
+# Frontend tests
+#         |
+#         v
+# Backend tests
+#         |
+#         v
+# Frontend build
+#         |
+#         v
+# Build Docker images
+#         |
+#         v
+# Push images to container registry
+#         |
+#         v
+# Deploy to production server
+#         |
+#         v
+# Application is live
+
+# 9.1 What is Docker's role in CI/CD?
+# Docker packages your application and its dependencies into an image.
+
+# For example:
+# React application
+#        |
+#        v
+# Docker image
+#        |
+#        v
+# Container registry
+#        |
+#        v
+# Production server
+#        |
+#        v
+# Running application
+
+# Your Node.js application can have a Dockerfile:
+# FROM node:22-alpine
+
+# WORKDIR /app
+
+# COPY package*.json ./
+
+# RUN npm ci
+
+# COPY . .
+
+# EXPOSE 5000
+
+# CMD ["npm", "start"]
+
+# Build the image:
+# docker build -t task-tracker-backend .
+
+# Run the container:
+# docker run -p 5000:5000 task-tracker-backend
+
+# In production, the image can be uploaded to Docker Hub or another container registry and pulled by the deployment server.
+# 9.2 What are GitHub Secrets?
+# Suppose you need these credentials:
+# DATABASE_URL
+# JWT_SECRET
+# DOCKER_USERNAME
+# DOCKER_PASSWORD
+
+# You should never hardcode these in your workflow.
+
+# Instead:
+# 1. Open your GitHub repository.
+# 2. Go to Settings.
+# 3. Open Secrets and variables.
+# 4. Select Actions.
+# 5. Create repository secrets.
+# Example:
+# Secret	Example purpose
+# DOCKER_USERNAME	Docker Hub username
+# DOCKER_PASSWORD	Docker Hub access token
+# DATABASE_URL	Production database connection
+# JWT_SECRET	JWT signing secret
+# Access them in YAML:
+# env:
+#   DATABASE_URL: ${{ secrets.DATABASE_URL }}
+#   JWT_SECRET: ${{ secrets.JWT_SECRET }}
+
+# For Docker login:
+# - name: Login to Docker Hub
+#   uses: docker/login-action@v3
+#   with:
+#     username: ${{ secrets.DOCKER_USERNAME }}
+#     password: ${{ secrets.DOCKER_PASSWORD }}
+
+# Important security practices:
+# - Use access tokens instead of personal passwords.
+# - Give workflow permissions only what is required.
+# - Never print secrets in logs.
+# - Do not expose production secrets to untrusted Pull Request workflows.
+# - Prefer short-lived cloud credentials using OpenID Connect (OIDC) over long-lived cloud access keys where supported.
+# 9.3 What are Artifacts?
+# An artifact is a file or collection of files produced by a workflow that you want to preserve or transfer.
+
+# Examples:
+# - React production build.
+# - Test reports.
+# - Coverage reports.
+# - Compiled application files.
+# Example:
+# - name: Upload frontend build
+#   uses: actions/upload-artifact@v4
+#   with:
+#     name: frontend-build
+#     path: frontend/dist/
+
+# Another job can download it:
+# - name: Download frontend build
+#   uses: actions/download-artifact@v4
+#   with:
+#     name: frontend-build
+#     path: ./dist
+
+# Difference:
+# Cache	Artifact
+# Speeds up future workflows	Preserves workflow outputs
+# Example: npm dependencies	Example: production build
+# Used for performance	Used for sharing and downloading outputs
+# 9.4 Complete CD workflow example
+# The following is a simplified example for building and publishing a backend Docker image to Docker Hub when code reaches main.
+
+# Create:
+
+# .github/workflows/deploy.yml
+
+# name: Backend Docker Deployment
+
+# on:
+#   push:
+#     branches:
+#       - main
+
+# permissions:
+#   contents: read
+
+# jobs:
+#   build-and-push:
+#     runs-on: ubuntu-latest
+
+#     steps:
+#       - name: Checkout code
+#         uses: actions/checkout@v4
+
+#       - name: Login to Docker Hub
+#         uses: docker/login-action@v3
+#         with:
+#           username: ${{ secrets.DOCKER_USERNAME }}
+#           password: ${{ secrets.DOCKER_PASSWORD }}
+
+#       - name: Setup Docker Buildx
+#         uses: docker/setup-buildx-action@v3
+
+#       - name: Build and push image
+#         uses: docker/build-push-action@v6
+#         with:
+#           context: ./backend
+#           push: true
+#           tags: |
+#             ${{ secrets.DOCKER_USERNAME }}/task-tracker-backend:${{ github.sha }}
+#             ${{ secrets.DOCKER_USERNAME }}/task-tracker-backend:latest
+
+# What does this do?
+# 1. Detects pushes to main.
+# 2. Checks out the repository.
+# 3. Logs into Docker Hub.
+# 4. Builds the backend Docker image.
+# 5. Pushes the image to Docker Hub.
+# 6. Tags the image with the commit SHA and latest.
+# This example publishes an image; it does not yet deploy the application to a running server.
+
+# A subsequent deployment job can pull that image and restart the production service. For a production setup, use a protected GitHub Environment, configure deployment credentials securely, and add health checks and rollback procedures.

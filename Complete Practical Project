@@ -1,0 +1,148 @@
+# Complete Practical Project: React + Node.js CI Pipeline
+# Now let's implement a real CI workflow.
+
+# Assume your GitHub repository structure is:
+# task-tracker/
+# │
+# ├── frontend/
+# │   ├── src/
+# │   ├── package.json
+# │   ├── package-lock.json
+# │   └── vite.config.js
+# │
+# ├── backend/
+# │   ├── src/
+# │   ├── package.json
+# │   └── package-lock.json
+# │
+# ├── .github/
+# │   └── workflows/
+# │       └── ci.yml
+# │
+# └── README.md
+
+# Our requirements:
+# 1. When developers push code, execute CI.
+# 2. When developers create a Pull Request, execute CI.
+# 3. Install frontend dependencies.
+# 4. Install backend dependencies.
+# 5. Run frontend tests.
+# 6. Run backend tests.
+# 7. Build frontend.
+# 8. Check backend syntax.
+# Step 1: Create workflow folder
+# From the project root:
+# mkdir .github
+# mkdir .github/workflows
+
+# Create:
+# .github/workflows/ci.yml
+
+# Step 2: Write the complete CI workflow
+
+# name: Task Tracker CI
+
+# on:
+#   push:
+#     branches:
+#       - main
+#       - develop
+
+#   pull_request:
+#     branches:
+#       - main
+#       - develop
+
+# permissions:
+#   contents: read
+
+# jobs:
+
+#   frontend-ci:
+#     name: Frontend CI
+#     runs-on: ubuntu-latest
+
+#     defaults:
+#       run:
+#         working-directory: frontend
+
+#     steps:
+#       - name: Checkout code
+#         uses: actions/checkout@v4
+
+#       - name: Setup Node.js
+#         uses: actions/setup-node@v4
+#         with:
+#           node-version: 22
+#           cache: npm
+#           cache-dependency-path: frontend/package-lock.json
+
+#       - name: Install dependencies
+#         run: npm ci
+
+#       - name: Run frontend tests
+#         run: npm test -- --run
+
+#       - name: Build frontend
+#         run: npm run build
+
+#   backend-ci:
+#     name: Backend CI
+#     runs-on: ubuntu-latest
+
+#     defaults:
+#       run:
+#         working-directory: backend
+
+#     steps:
+#       - name: Checkout code
+#         uses: actions/checkout@v4
+
+#       - name: Setup Node.js
+#         uses: actions/setup-node@v4
+#         with:
+#           node-version: 22
+#           cache: npm
+#           cache-dependency-path: backend/package-lock.json
+
+#       - name: Install dependencies
+#         run: npm ci
+
+#       - name: Run backend tests
+#         run: npm test
+
+#       - name: Check backend syntax
+#         run: node --check src/server.js
+
+# Note: This example assumes frontend uses Vitest, where npm test -- --run executes tests once, and backend has a test script. Adjust commands to match your actual package.json scripts. The backend syntax check assumes src/server.js exists.
+# Step 3: Understand the execution
+# Suppose you push a new feature:
+# git add .
+# git commit -m "Add task filtering"
+# git push origin feature/task-filter
+
+# What happens?
+# 1. GitHub receives the code.
+# 2. GitHub identifies the workflow file.
+# 3. The push event triggers the workflow.
+# 4. GitHub creates runners.
+# 5. Frontend CI starts.
+# 6. Backend CI starts.
+# 7. Dependencies are installed.
+# 8. Tests execute.
+# 9. Frontend build executes.
+# 10. GitHub displays the workflow result.
+# What happens if tests fail?
+# Suppose a frontend test fails:
+# FAIL src/components/TaskList.test.jsx
+
+# Expected: 5
+# Received: 4
+
+# Then:
+# - Frontend CI fails.
+# - Backend CI may still pass.
+# - A dependent deployment job will not run.
+# - The Pull Request displays a failed check.
+# - Developers fix the code and push again.
+# This is how CI prevents broken code from being merged when branch protection requires successful checks.

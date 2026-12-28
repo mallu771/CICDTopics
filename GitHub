@@ -1,0 +1,102 @@
+. What is GitHub?
+GitHub is a cloud-based platform for hosting Git repositories and collaborating on software development.
+
+Git and GitHub are not the same.
+Git	GitHub
+Version control system	Code hosting and collaboration platform
+Works locally	Works primarily online
+Tracks changes	Stores remote repositories
+Provides branches and commits	Provides PRs and code reviews
+Works without internet	Requires internet for remote collaboration
+GitHub website:
+
+Open GitHub
+4.1 How to create a GitHub repository
+Suppose you have a project:
+task-tracker/
+  frontend/
+  backend/
+  README.md
+  package.json
+
+Follow these steps:
+1. Log in to GitHub.
+2. Click New Repository.
+3. Enter repository name: task-tracker.
+4. Choose Public or Private.
+5. Create repository.
+6. Copy the repository URL.
+Example:
+https://github.com/your-username/task-tracker.git
+
+Now connect your local project.
+cd task-tracker
+
+git init
+
+git add .
+
+git commit -m "Initial project setup"
+
+git branch -M main
+
+git remote add origin https://github.com/your-username/task-tracker.git
+
+git push -u origin main
+
+Now your code is available on GitHub.
+4.2 GitHub important features
+Repository
+
+Stores your source code, branches, commits, and project files.
+Pull Requests
+
+Review code, discuss changes, and merge branches.
+Issues
+
+Track bugs, feature requests, and development tasks.
+GitHub Actions
+
+Automate testing, building, and deployment.
+GitHub Projects
+
+Manage development work using boards, tables, and roadmaps.
+
+Other important GitHub features:
+- README.md: Project documentation.
+- .gitignore: Files Git should ignore.
+- Releases: Publish versioned software releases.
+- Tags: Mark specific commits, often for versions.
+- GitHub Packages: Host software packages and container images.
+- GitHub Pages: Host static websites.
+- Branch protection: Protect important branches.
+- CODEOWNERS: Define who reviews particular code areas.
+- Secrets: Store credentials for automation.
+4.3 What is a .gitignore file?
+A .gitignore file tells Git which untracked files and directories to ignore.
+
+For a React + Node.js project:
+node_modules/
+
+.env
+.env.local
+
+dist/
+build/
+
+coverage/
+
+.DS_Store
+
+*.log
+
+Why?
+
+You should not push:
+- node_modules: Dependencies can be installed using npm.
+- .env: May contain passwords, tokens, and database credentials.
+- dist: Generated build files, if your deployment process generates them.
+- coverage: Test coverage output, unless your team intentionally stores it.
+Interview question: Why should we never push .env files?
+
+Because they may contain sensitive information, such as database passwords, API keys, JWT secrets, and cloud credentials. Store these securely using environment variables or GitHub Secrets.
